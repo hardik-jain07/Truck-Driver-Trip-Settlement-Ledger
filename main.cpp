@@ -36,3 +36,51 @@ public:
     string getName() const { return name; }
     double getBalance() const { return balance; }
 };
+
+class SettlementLedger {
+    string filename;
+public:
+    SettlementLedger(string file) : filename(file) {
+        ofstream(filename, ios::app).close();
+    }
+    void logTransaction(const string& record) {
+        ofstream outFile(filename, ios::app);
+        if (!outFile) throw "Error opening file for writing!";
+        outFile << record << endl;
+    }
+    void printStatement() {
+        ifstream inFile(filename);
+        if (!inFile) { cout << "No statement records found.\n"; return; }
+        cout << "\n========== DRIVER SETTLEMENT STATEMENT ==========\n";
+        string line;
+        while (getline(inFile, line)) cout << line << endl;
+        cout << "=================================================\n";
+    }
+};
+
+int main() {
+    Driver drivers[50];
+    int driverCount = 0, choice;
+    SettlementLedger ledger("settlement_ledger.txt");
+
+    while (true) {
+        cout << "\n1. Add Driver  \n2. Add Trip (+=)  \n3. Deduct (-=)  \n4. Settle (-=)  \n5. Statement  \n6. Exit\nEnterChoice: ";
+        cin >> choice;
+        try {
+            if (choice == 1) {
+                if (driverCount >= 50) throw "Maximum driver limit reached!";
+                string name;
+                cout << "Driver Name: ";
+                cin.ignore();
+                getline(cin, name);
+                drivers[driverCount] = Driver(name);
+                ledger.logTransaction("Driver Registered: " + name);
+                cout << "Driver added! ID: " << driverCount++ << "\n";
+            } else if (choice >= 2 && choice <= 4) {
+                if (driverCount == 0) throw "No drivers registered yet!";
+                for (int i = 0; i < driverCount; i++)
+                    cout << i << ". " << drivers[i].getName() << " (Bal: Rs " << drivers[i].getBalance() << ")\n";
+                int idx;
+                cout << "Select Driver ID: ";
+                cin >> idx;
+                if (idx < 0 || idx >= driverCount) throw "Invalid Driver ID!";
