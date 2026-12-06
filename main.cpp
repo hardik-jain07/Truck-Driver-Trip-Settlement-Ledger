@@ -58,16 +58,19 @@ public:
     }
 };
 
-int main() {
+int main() 
+{
     Driver drivers[50];
     int driverCount = 0, choice;
     SettlementLedger ledger("settlement_ledger.txt");
 
-    while (true) {
+    while (true) 
+    {
         cout << "\n1. Add Driver  \n2. Add Trip (+=)  \n3. Deduct (-=)  \n4. Settle (-=)  \n5. Statement  \n6. Exit\nEnterChoice: ";
         cin >> choice;
         try {
-            if (choice == 1) {
+            if (choice == 1)
+             {
                 if (driverCount >= 50) throw "Maximum driver limit reached!";
                 string name;
                 cout << "Driver Name: ";
@@ -84,3 +87,7 @@ int main() {
                 cout << "Select Driver ID: ";
                 cin >> idx;
                 if (idx < 0 || idx >= driverCount) throw "Invalid Driver ID!";
+            }
+            }
+    }
+}
