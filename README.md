@@ -1,5 +1,5 @@
 ## DRIVER SETTLEMENT SYSTEM
-========================
+-------------------
 
 A menu-driven C++ console application that manages driver accounts, records
 trip earnings, applies deductions and settlements, and keeps a permanent
