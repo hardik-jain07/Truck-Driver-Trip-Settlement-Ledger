@@ -111,9 +111,8 @@ FUTURE IMPROVEMENTS
   - Add inheritance (e.g., different driver types) and polymorphism.
 
 AUTHOR
-------
-Hardik Kumar Jain
-RTU Roll No.: 25EACCA037
-B.Tech CSAI  2025-2029
-Arya College of Engineering, Jaipur
+-------------
+ -Hardik Kumar Jain
+ -RTU Roll No.: 25EACCA037
+
 
