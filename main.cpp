@@ -87,7 +87,40 @@ int main()
                 cout << "Select Driver ID: ";
                 cin >> idx;
                 if (idx < 0 || idx >= driverCount) throw "Invalid Driver ID!";
+                
+                if (choice == 2) {
+                    string route;
+                    double pay;
+                    cout << "Route: ";
+                    cin.ignore();
+                    getline(cin, route);
+                    cout << "Earnings: Rs ";
+                    cin >> pay;
+                    Trip t(route, pay);
+                    drivers[idx] += t;
+                    ledger.logTransaction("Driver: " + drivers[idx].getName() + " | Trip #" + to_string(t.getID()) + " [" + route + "] +Rs " + to_string(pay));
+                    cout << "Trip #" << t.getID() << " added!\n";
+                }   
+                else 
+                {
+                    double amt;
+                    string label = (choice == 3) ? "Deduction/Fine" : "Final Settlement";
+                    cout << label << " Amount: Rs ";
+                    cin >> amt;
+                    drivers[idx] -= amt;
+                    ledger.logTransaction("Driver: " + drivers[idx].getName() + " | " + label + ": -Rs " + to_string(amt) + " | Bal: Rs " + to_string(drivers[idx].getBalance()));
+                    cout << label << " processed!\n";
+                }
+            } else if (choice == 5) {
+                ledger.printStatement();
+            } else if (choice == 6) {
+                break;
+            } else {
+                cout << "Invalid choice.\n";
             }
-            }
+        } catch (const char* msg) {
+            cout << "\n[EXCEPTION]: " << msg << endl;
+        }
     }
+    return 0;
 }
